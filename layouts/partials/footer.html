@@ -1,0 +1,57 @@
+{{- /* footer.html — Connector Industrial four-column footer
+   Columns: Company | Products | Industries | Contact
+   Link targets are language-aware via the language prefix. */ -}}
+{{- $lang := .Language.Lang -}}
+{{- $p := cond (eq $lang "en") "/" (printf "/%s/" $lang) -}}
+{{- $t := index .Site.Data.i18n.footer $lang | default (index .Site.Data.i18n.footer "en") -}}
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h4>{{ $t.company }}</h4>
+      <p>{{ .Site.Params.seo.description }}</p>
+      <ul>
+        <li><a href="{{ $p }}">{{ $t.home }}</a></li>
+        <li><a href="{{ $p }}products/">{{ $t.products }}</a></li>
+        <li><a href="{{ $p }}industries/">{{ $t.industries }}</a></li>
+        <li><a href="{{ $p }}blog/">{{ $t.blog }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ $t.products }}</h4>
+      <ul>
+        <li><a href="{{ $p }}waterproof-panel-mount-connectors/">{{ $t.p1 }}</a></li>
+        <li><a href="{{ $p }}industrial-connector-kits/">{{ $t.p2 }}</a></li>
+        <li><a href="{{ $p }}waterproof-circular-connectors/">{{ $t.p3 }}</a></li>
+        <li><a href="{{ $p }}panel-mount-connectors/">{{ $t.p4 }}</a></li>
+        <li><a href="{{ $p }}custom-industrial-connectors/">{{ $t.p5 }}</a></li>
+        <li><a href="{{ $p }}ip67-waterproof-connectors/">{{ $t.p6 }}</a></li>
+        <li><a href="{{ $p }}ip68-connectors/">{{ $t.p7 }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ $t.industries }}</h4>
+      <ul>
+        {{- range $t.industry_list }}
+        <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ $t.contact }}</h4>
+      <ul>
+        {{ with .Site.Params.contact.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+        {{ with .Site.Params.contact.phone }}<li>{{ . }}</li>{{ end }}
+        {{ with .Site.Params.contact.address }}<li>{{ . }}</li>{{ end }}
+        <li><a href="{{ $p }}contact/">{{ $t.rfq }}</a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; {{ now.Format "2006" }} {{ .Site.Params.footer.copyright | default .Site.Title }}</p>
+  </div>
+</footer>

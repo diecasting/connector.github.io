@@ -1,0 +1,10 @@
+# ==========================================================================
+# seo.toml — Site-wide SEO Defaults (EDIT THIS TO BRAND YOUR SITE)
+# ==========================================================================
+# SINGLE SOURCE OF TRUTH for site-wide SEO defaults.
+# Templates read these values as .Site.Params.seo.*
+# ==========================================================================
+
+[params.seo]
+  description = "Connector Industrial manufactures waterproof panel mount connectors, industrial connector kits and custom industrial connection solutions. IP67/IP68 rated, built for automation, robotics, EV charging, marine and renewable energy."
+  keywords = ["waterproof panel mount connectors", "industrial connector kits", "waterproof circular connectors", "IP67 connectors", "IP68 connectors", "panel mount connector assembly", "custom industrial connectors"]

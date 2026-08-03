@@ -1,0 +1,55 @@
+# ==========================================================================
+# menus.es.toml — Connector Industrial (Español Navigation)
+# ==========================================================================
+
+[[main]]
+  name = "Inicio"
+  url = "/es/"
+  weight = 1
+
+[[main]]
+  name = "Productos"
+  url = "/es/products/"
+  weight = 2
+  [[main.children]]
+    name = "Conectores estancos de montaje en panel"
+    url = "/es/waterproof-panel-mount-connectors/"
+  [[main.children]]
+    name = "Kits de conectores industriales"
+    url = "/es/industrial-connector-kits/"
+  [[main.children]]
+    name = "Fabricante de conectores estancos"
+    url = "/es/waterproof-connectors-manufacturer/"
+  [[main.children]]
+    name = "Conectores de montaje en panel"
+    url = "/es/panel-mount-connectors/"
+  [[main.children]]
+    name = "Conectores industriales personalizados"
+    url = "/es/custom-industrial-connectors/"
+  [[main.children]]
+    name = "Conectores circulares"
+    url = "/es/circular-connectors/"
+  [[main.children]]
+    name = "Servicios de ensamblaje de conectores"
+    url = "/es/connector-assembly-services/"
+  [[main.children]]
+    name = "Conectores estancos IP67"
+    url = "/es/ip67-waterproof-connectors/"
+  [[main.children]]
+    name = "Conectores IP68"
+    url = "/es/ip68-connectors/"
+
+[[main]]
+  name = "Industrias"
+  url = "/es/industries/"
+  weight = 3
+
+[[main]]
+  name = "Blog"
+  url = "/es/blog/"
+  weight = 4
+
+[[main]]
+  name = "Contacto"
+  url = "/es/contact/"
+  weight = 5

@@ -1,0 +1,54 @@
+{{- /* head.html — Document head with SEO meta and GEO Schema rendering
+   Connector Industrial overrides:
+   - SEO title honors front-matter seo.meta_title when set
+   - hreflang includes the page's own language + every translation + x-default
+   - x-default always points to the English equivalent (en is the default lang) */ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $seoTitle := .Title -}}
+{{- with .Params.seo.meta_title }}{{ $seoTitle = . }}{{ end -}}
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $seoTitle }} — {{ .Site.Title }}{{ end }}</title>
+{{ with .Description }}<meta name="description" content="{{ . }}">{{ else }}<meta name="description" content="{{ .Site.Params.seo.description }}">{{ end }}
+{{ with .Keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+<meta name="author" content="{{ .Site.Params.Author.name }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ if in (slice "taxonomy" "term") .Kind }}<meta name="robots" content="noindex, follow">{{ end }}
+
+{{- /* hreflang: build a map of lang -> url for this page + all translations */ -}}
+{{- $hrefMap := dict -}}
+{{- $hrefMap = merge $hrefMap (dict .Language.Lang .Permalink) -}}
+{{- range .Translations }}{{ $hrefMap = merge $hrefMap (dict .Lang .Permalink) }}{{ end -}}
+{{- range .Site.Languages -}}
+  {{- $code := .Lang -}}
+  {{- $home := cond (eq $code "en") .Site.BaseURL (printf "%s%s/" .Site.BaseURL (strings.TrimSuffix "/" .Lang)) -}}
+  {{- $u := index $hrefMap $code | default $home -}}
+  <link rel="alternate" hreflang="{{ $code }}" href="{{ $u }}">
+{{- end -}}
+<link rel="alternate" hreflang="x-default" href="{{ .Site.BaseURL }}">
+
+{{ with .Site.Language.Params.locale }}<meta property="og:locale" content="{{ . | replace "-" "_" }}">{{ end }}
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $seoTitle }}{{ end }}">
+<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.seo.description }}{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $seoTitle }}{{ end }}">
+{{ with .Description }}<meta name="twitter:description" content="{{ . }}">{{ end }}
+
+<!-- RSS -->
+{{ with .OutputFormats.Get "RSS" }}<link href="{{ .RelPermalink }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}">{{ end }}
+
+<!-- Favicon -->
+<link rel="icon" href="{{ "favicon.ico" | absURL }}">
+
+<!-- CSS -->
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+<!-- GEO Schema Rendering Engine -->
+{{ partial "schema/render.html" . }}

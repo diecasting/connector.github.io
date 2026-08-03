@@ -1,0 +1,20 @@
+{{- /* sections/advantages.html — Product advantages (landing pages)
+   Reads .Params.advantages: title, description, items[] (heading, text) */ -}}
+{{- with .Params.advantages -}}
+<section class="section section-advantages" id="advantages">
+  <div class="container">
+    <h2 class="section-title">{{ .title | default "Product Advantages" }}</h2>
+    {{ with .description }}<p class="section-description">{{ . }}</p>{{ end }}
+    {{ with .items }}
+    <div class="advantages-grid">
+      {{ range . }}
+      <div class="advantage-card">
+        <h3>{{ .heading }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

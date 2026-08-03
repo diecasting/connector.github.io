@@ -1,0 +1,20 @@
+# ==========================================================================
+# company.toml — Brand Identity (EDIT THIS TO BRAND YOUR SITE)
+# ==========================================================================
+# SINGLE SOURCE OF TRUTH for brand identity.
+# Merged into config/_default/params.toml by scripts/sync-branding.py.
+# Templates read these values as .Site.Params.company.*
+# ==========================================================================
+
+[params.company]
+  name = "Connector Industrial"
+  tagline = "Waterproof Industrial Connection Solutions"
+
+  [params.company.branding]
+    # Absolute or root-relative logo URL (PNG/SVG). Empty = text wordmark.
+    logo = ""
+    # 1-3 letter monogram shown in the header logo mark.
+    # Empty = first 2 letters of company.name.
+    logo_mark = "CI"
+    # Small text under the wordmark. Empty = company.tagline.
+    logo_subtitle = ""

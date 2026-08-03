@@ -1,0 +1,22 @@
+{{- /* sections/custom.html — Custom Connector Solutions (front-matter driven)
+   Reads .Params.custom: eyebrow, title, description, options[], cta_text */ -}}
+{{- with .Params.custom -}}
+<section class="section section-custom" id="custom">
+  <div class="container">
+    {{ with .eyebrow }}<span class="hero-eyebrow">{{ . }}</span>{{ end }}
+    {{ with .title }}<h2 class="section-title">{{ . }}</h2>{{ end }}
+    {{ with .description }}<p class="section-description">{{ . }}</p>{{ end }}
+    {{ with .options }}
+    <div class="custom-grid">
+      {{ range . }}
+      <div class="custom-card">
+        <h3>{{ .heading }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+    {{ with .cta_text }}<p class="custom-cta">{{ . }}</p>{{ end }}
+  </div>
+</section>
+{{- end -}}

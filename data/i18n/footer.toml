@@ -1,0 +1,139 @@
+# ==========================================================================
+# data/i18n/footer.toml — Footer UI strings per language
+# Consumed by layouts/partials/footer.html as .Site.Data.i18n.footer.<lang>
+# ==========================================================================
+
+[en]
+company = "Company"
+products = "Products"
+industries = "Industries"
+contact = "Contact"
+home = "Home"
+blog = "Blog"
+rfq = "Request a Quote"
+p1 = "Waterproof Panel Mount Connectors"
+p2 = "Industrial Connector Kits"
+p3 = "Waterproof Circular Connectors"
+p4 = "Panel Mount Connector Assembly"
+p5 = "Custom Industrial Connectors"
+p6 = "IP67 Waterproof Connectors"
+p7 = "IP68 Connectors"
+industry_list = [
+  "Industrial Automation",
+  "Robotics",
+  "Electrical Equipment",
+  "Renewable Energy",
+  "EV Charging",
+  "Outdoor Equipment",
+  "Marine Electronics",
+  "Medical Equipment",
+  "Communication Systems"
+]
+
+[de]
+company = "Unternehmen"
+products = "Produkte"
+industries = "Branchen"
+contact = "Kontakt"
+home = "Start"
+blog = "Blog"
+rfq = "Angebot anfordern"
+p1 = "Wasserdichte Frontplatte-Steckverbinder"
+p2 = "Industrielle Steckverbinder-Kits"
+p3 = "Wasserdichte Rundsteckverbinder"
+p4 = "Frontplatten-Steckverbinder-Montage"
+p5 = "Individuelle Industriesteckverbinder"
+p6 = "IP67 wasserdichte Steckverbinder"
+p7 = "IP68 Steckverbinder"
+industry_list = [
+  "Industrieautomation",
+  "Robotik",
+  "Elektrische Ausrüstung",
+  "Erneuerbare Energien",
+  "E-Ladeinfrastruktur",
+  "Außenanlagen",
+  "Marine-Elektronik",
+  "Medizintechnik",
+  "Kommunikationssysteme"
+]
+
+[ja]
+company = "会社情報"
+products = "製品"
+industries = "産業分野"
+contact = "お問い合わせ"
+home = "ホーム"
+blog = "ブログ"
+rfq = "見積依頼"
+p1 = "防水パネル取付コネクタ"
+p2 = "工業用コネクタキット"
+p3 = "防水丸型コネクタ"
+p4 = "パネル取付コネクタ組立"
+p5 = "カスタム工業用コネクタ"
+p6 = "IP67防水コネクタ"
+p7 = "IP68コネクタ"
+industry_list = [
+  "産業オートメーション",
+  "ロボティクス",
+  "電気機器",
+  "再生可能エネルギー",
+  "EV充電",
+  "屋外設備",
+  "船舶用電子機器",
+  "医療機器",
+  "通信システム"
+]
+
+[fr]
+company = "Entreprise"
+products = "Produits"
+industries = "Secteurs"
+contact = "Contact"
+home = "Accueil"
+blog = "Blog"
+rfq = "Demander un devis"
+p1 = "Connecteurs étanches à montage sur panneau"
+p2 = "Kits de connecteurs industriels"
+p3 = "Connecteurs circulaires étanches"
+p4 = "Assemblage de connecteurs sur panneau"
+p5 = "Connecteurs industriels sur mesure"
+p6 = "Connecteurs étanches IP67"
+p7 = "Connecteurs IP68"
+industry_list = [
+  "Automatisation industrielle",
+  "Robotique",
+  "Équipements électriques",
+  "Énergies renouvelables",
+  "Recharge de véhicules électriques",
+  "Équipements d'extérieur",
+  "Électronique marine",
+  "Équipements médicaux",
+  "Systèmes de communication"
+]
+
+[es]
+company = "Empresa"
+products = "Productos"
+industries = "Industrias"
+contact = "Contacto"
+home = "Inicio"
+blog = "Blog"
+rfq = "Solicitar presupuesto"
+p1 = "Conectores estancos de montaje en panel"
+p2 = "Kits de conectores industriales"
+p3 = "Conectores circulares estancos"
+p4 = "Ensamblaje de conectores en panel"
+p5 = "Conectores industriales personalizados"
+p6 = "Conectores estancos IP67"
+p7 = "Conectores IP68"
+industry_list = [
+  "Automatización industrial",
+  "Robótica",
+  "Equipos eléctricos",
+  "Energías renovables",
+  "Recarga de vehículos eléctricos",
+  "Equipos de exterior",
+  "Electrónica marina",
+  "Equipos médicos",
+  "Sistemas de comunicación"
+]

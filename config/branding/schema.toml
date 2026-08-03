@@ -1,0 +1,32 @@
+# ==========================================================================
+# schema.toml — Brand Identity for Structured Data (EDIT THIS TO BRAND)
+# ==========================================================================
+# SINGLE SOURCE OF TRUTH for brand identity in structured data.
+# Consumed by the schema engine as .Site.Params.schema.*
+# Multi-language marketing text stays in data/schema/organization.toml.
+# ==========================================================================
+
+[params.schema]
+  legalName = "Connector Industrial Co., Ltd."
+  url = "https://connector.github.io/"
+  logo = "/images/connector-industrial-logo.webp"
+  images = ["/images/connector-factory-assembly-line.webp", "/images/waterproof-connector-product-range.webp"]
+
+  addressLocality = "Dongguan"
+  addressRegion = "Guangdong"
+  addressCountry = "CN"
+  contactEmail = "sales@connector.com"
+  contactPhone = "+86-769-0000-0000"
+
+  # Geographic coordinates of the primary facility (Geo schema).
+  latitude = 23.0210
+  longitude = 113.7510
+
+  # Social / external profiles -> Organization schema `sameAs`.
+  [params.schema.sameAs]
+    linkedin = ""
+    twitter = ""
+    youtube = ""
+
+  # Certifications surfaced in ManufacturingBusiness schema.
+  certifications = ["ISO 9001", "IATF 16949", "RoHS", "IP67/IP68 Certified"]

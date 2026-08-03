@@ -1,0 +1,22 @@
+{{- /* sections/intro.html — Company Introduction (front-matter driven)
+   Reads .Params.intro: eyebrow, title, description, points[] */ -}}
+{{- with .Params.intro -}}
+<section class="section section-intro" id="company">
+  <div class="container intro-container">
+    {{ with .eyebrow }}<span class="hero-eyebrow">{{ . }}</span>{{ end }}
+    {{ with .title }}<h2 class="section-title">{{ . }}</h2>{{ end }}
+    {{ with .description }}<p class="section-description">{{ . }}</p>{{ end }}
+    {{ with .points }}
+    <div class="intro-grid">
+      {{ range . }}
+      <div class="intro-card">
+        {{ with .icon }}<span class="intro-icon" aria-hidden="true">{{ . }}</span>{{ end }}
+        <h3>{{ .heading }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

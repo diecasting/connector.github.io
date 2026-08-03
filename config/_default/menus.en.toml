@@ -1,0 +1,55 @@
+# ==========================================================================
+# menus.en.toml — Connector Industrial (English Navigation)
+# ==========================================================================
+
+[[main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[main]]
+  name = "Products"
+  url = "/products/"
+  weight = 2
+  [[main.children]]
+    name = "Waterproof Panel Mount Connectors"
+    url = "/waterproof-panel-mount-connectors/"
+  [[main.children]]
+    name = "Industrial Connector Kits"
+    url = "/industrial-connector-kits/"
+  [[main.children]]
+    name = "Waterproof Connectors Manufacturer"
+    url = "/waterproof-connectors-manufacturer/"
+  [[main.children]]
+    name = "Panel Mount Connectors"
+    url = "/panel-mount-connectors/"
+  [[main.children]]
+    name = "Custom Industrial Connectors"
+    url = "/custom-industrial-connectors/"
+  [[main.children]]
+    name = "Circular Connectors"
+    url = "/circular-connectors/"
+  [[main.children]]
+    name = "Connector Assembly Services"
+    url = "/connector-assembly-services/"
+  [[main.children]]
+    name = "IP67 Waterproof Connectors"
+    url = "/ip67-waterproof-connectors/"
+  [[main.children]]
+    name = "IP68 Connectors"
+    url = "/ip68-connectors/"
+
+[[main]]
+  name = "Industries"
+  url = "/industries/"
+  weight = 3
+
+[[main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 4
+
+[[main]]
+  name = "Contact"
+  url = "/contact/"
+  weight = 5

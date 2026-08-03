@@ -1,0 +1,62 @@
+# ==========================================================================
+# hugo.toml — Connector Industrial (Multilingual Configuration)
+# ==========================================================================
+# Base content language: English (en) at site root.
+# Secondary: German (de), Japanese (ja), French (fr), Spanish (es)
+# All branding lives in config/_default/params.toml (synced from branding/*.toml).
+# ==========================================================================
+
+baseURL = "https://connector.github.io/"
+locale = "en-US"
+title = "Connector Industrial"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableGitInfo = true
+enableMissingTranslationPlaceholders = false
+
+# Pagination
+paginate = 12
+
+# Output formats — HTML + RSS (home/section) + HTML (page).
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
+
+# Taxonomies (powers the Blog category system)
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+# Minify configuration
+[minify]
+  minifyOutput = true
+  [minify.tdewolff]
+    [minify.tdewolff.html]
+      keepComments = false
+    [minify.tdewolff.css]
+      precision = 0
+    [minify.tdewolff.js]
+      precision = 0
+
+# Markup configuration
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.parser]
+      autoHeadingID = true
+      autoHeadingIDType = "github"
+  [markup.highlight]
+    style = "github"
+    lineNos = false
+    noClasses = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+
+# RSS service limits
+[services]
+  [services.rss]
+    limit = 10

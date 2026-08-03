@@ -1,0 +1,24 @@
+{{- /* sections/techspecs.html — Technical specifications table (landing pages)
+   Reads .Params.techspecs: title, note, rows[] (param, value) */ -}}
+{{- with .Params.techspecs -}}
+<section class="section section-techspecs" id="specifications">
+  <div class="container">
+    <h2 class="section-title">{{ .title | default "Technical Specifications" }}</h2>
+    {{ with .rows }}
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr>
+        </thead>
+        <tbody>
+          {{ range . }}
+          <tr><th scope="row">{{ .param }}</th><td>{{ .value }}</td></tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    {{ end }}
+    {{ with .note }}<p class="spec-note">{{ . }}</p>{{ end }}
+  </div>
+</section>
+{{- end -}}

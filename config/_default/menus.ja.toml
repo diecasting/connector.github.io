@@ -1,0 +1,55 @@
+# ==========================================================================
+# menus.ja.toml — Connector Industrial (日本語 Navigation)
+# ==========================================================================
+
+[[main]]
+  name = "ホーム"
+  url = "/ja/"
+  weight = 1
+
+[[main]]
+  name = "製品"
+  url = "/ja/products/"
+  weight = 2
+  [[main.children]]
+    name = "防水パネル取付コネクタ"
+    url = "/ja/waterproof-panel-mount-connectors/"
+  [[main.children]]
+    name = "工業用コネクタキット"
+    url = "/ja/industrial-connector-kits/"
+  [[main.children]]
+    name = "防水コネクタメーカー"
+    url = "/ja/waterproof-connectors-manufacturer/"
+  [[main.children]]
+    name = "パネル取付コネクタ"
+    url = "/ja/panel-mount-connectors/"
+  [[main.children]]
+    name = "カスタム工業用コネクタ"
+    url = "/ja/custom-industrial-connectors/"
+  [[main.children]]
+    name = "丸型コネクタ"
+    url = "/ja/circular-connectors/"
+  [[main.children]]
+    name = "コネクタ組立サービス"
+    url = "/ja/connector-assembly-services/"
+  [[main.children]]
+    name = "IP67防水コネクタ"
+    url = "/ja/ip67-waterproof-connectors/"
+  [[main.children]]
+    name = "IP68コネクタ"
+    url = "/ja/ip68-connectors/"
+
+[[main]]
+  name = "産業分野"
+  url = "/ja/industries/"
+  weight = 3
+
+[[main]]
+  name = "ブログ"
+  url = "/ja/blog/"
+  weight = 4
+
+[[main]]
+  name = "お問い合わせ"
+  url = "/ja/contact/"
+  weight = 5

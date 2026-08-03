@@ -1,0 +1,55 @@
+# ==========================================================================
+# menus.de.toml — Connector Industrial (Deutsch Navigation)
+# ==========================================================================
+
+[[main]]
+  name = "Start"
+  url = "/de/"
+  weight = 1
+
+[[main]]
+  name = "Produkte"
+  url = "/de/products/"
+  weight = 2
+  [[main.children]]
+    name = "Wasserdichte Frontplatte-Steckverbinder"
+    url = "/de/waterproof-panel-mount-connectors/"
+  [[main.children]]
+    name = "Industrielle Steckverbinder-Kits"
+    url = "/de/industrial-connector-kits/"
+  [[main.children]]
+    name = "Hersteller wasserdichter Steckverbinder"
+    url = "/de/waterproof-connectors-manufacturer/"
+  [[main.children]]
+    name = "Frontplatte-Steckverbinder"
+    url = "/de/panel-mount-connectors/"
+  [[main.children]]
+    name = "Individuelle Industriesteckverbinder"
+    url = "/de/custom-industrial-connectors/"
+  [[main.children]]
+    name = "Rundsteckverbinder"
+    url = "/de/circular-connectors/"
+  [[main.children]]
+    name = "Steckverbinder-Montageservice"
+    url = "/de/connector-assembly-services/"
+  [[main.children]]
+    name = "IP67 wasserdichte Steckverbinder"
+    url = "/de/ip67-waterproof-connectors/"
+  [[main.children]]
+    name = "IP68 Steckverbinder"
+    url = "/de/ip68-connectors/"
+
+[[main]]
+  name = "Branchen"
+  url = "/de/industries/"
+  weight = 3
+
+[[main]]
+  name = "Blog"
+  url = "/de/blog/"
+  weight = 4
+
+[[main]]
+  name = "Kontakt"
+  url = "/de/contact/"
+  weight = 5

@@ -1,0 +1,22 @@
+{{- /* sections/products.html — Core Products grid (front-matter driven)
+   Reads .Params.core_products[]: name, summary, href, image, specs[] */ -}}
+{{- with .Params.core_products -}}
+<section class="section section-products" id="products">
+  <div class="container">
+    <span class="hero-eyebrow">Core Products</span>
+    <h2 class="section-title">Waterproof Industrial Connector Product Range</h2>
+    <p class="section-description">From panel mount connectors to complete industrial kits — engineered for harsh-environment reliability.</p>
+    <div class="products-grid">
+      {{ range . }}
+      <a class="product-card" href="{{ .href }}">
+        {{ with .image }}<img src="{{ . }}" alt="{{ .name }} waterproof industrial connector" title="{{ .name }}" loading="lazy" decoding="async">{{ end }}
+        <h3>{{ .name }}</h3>
+        <p>{{ .summary }}</p>
+        {{ with .specs }}<ul class="product-specs">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        <span class="product-cta">Learn more &rarr;</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{- end -}}

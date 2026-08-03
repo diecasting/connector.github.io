@@ -1,0 +1,21 @@
+{{- /* sections/quality.html — Quality Control (front-matter driven)
+   Reads .Params.quality: eyebrow, title, description, controls[] */ -}}
+{{- with .Params.quality -}}
+<section class="section section-quality" id="quality">
+  <div class="container">
+    {{ with .eyebrow }}<span class="hero-eyebrow">{{ . }}</span>{{ end }}
+    {{ with .title }}<h2 class="section-title">{{ . }}</h2>{{ end }}
+    {{ with .description }}<p class="section-description">{{ . }}</p>{{ end }}
+    {{ with .controls }}
+    <div class="quality-grid">
+      {{ range . }}
+      <div class="quality-card">
+        <h3>{{ .heading }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

@@ -1,0 +1,16 @@
+# ==========================================================================
+# contact.toml — Contact Details (EDIT THIS TO BRAND YOUR SITE)
+# ==========================================================================
+# SINGLE SOURCE OF TRUTH for contact details.
+# Templates read these values as .Site.Params.contact.*
+# ==========================================================================
+
+[params.contact]
+  email = "sales@connector.com"
+  phone = "+86-769-0000-0000"
+  address = "No. 1 Industrial Avenue, Dongguan, Guangdong, China"
+
+  # RFQ form endpoint (Formspree). Set your own form ID.
+  # Honeypot + success redirect are handled by the theme's rfq partial.
+  # Example: https://formspree.io/f/xxxxxxxx
+  form_action = "https://formspree.io/f/xdaqjegz"
