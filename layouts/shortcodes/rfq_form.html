@@ -1,11 +1,29 @@
-{{- /* rfq_form shortcode — Reusable RFQ (Request for Quote) form
+{{- /* rfq_form shortcode — Reusable RFQ form with spam protection.
    Usage: {{< rfq_form >}}
-   Renders a contact form for quote requests. If params.contact.form_action is
-   empty, renders an email CTA instead of a broken form (graceful fallback). */ -}}
+   Includes honeypot (_gotcha), success redirect (_next, language-aware),
+   _subject and _replyto. Falls back to an email CTA when
+   params.contact.form_action is empty. */ -}}
 {{- $formAction := .Site.Params.contact.form_action | default "" -}}
+{{- $successPath := .Site.Params.rfq.success_path | default "/thank-you/" -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- /* Build a language-aware absolute success URL:
+        en  -> https://base/thank-you/
+        de  -> https://base/de/thank-you/  */ -}}
+{{- $next := cond (eq $lang "en") $successPath (printf "/%s/%s" $lang (strings.TrimPrefix "/" $successPath)) -}}
+{{- $next = printf "%s%s" .Site.BaseURL (strings.TrimPrefix "/" $next) -}}
 <section class="section section-rfq" id="rfq">
   {{- if $formAction -}}
   <form class="rfq-form shortcode-rfq" method="POST" action="{{ $formAction }}">
+    <input type="hidden" name="_next" value="{{ $next }}">
+    <input type="hidden" name="_subject" value="New RFQ — Connector Industrial Website">
+    <input type="hidden" name="_language" value="{{ $lang }}">
+    {{ with .Site.Params.contact.email }}<input type="hidden" name="_replyto" value="{{ . }}">{{ end }}
+    {{- /* Honeypot: hidden from humans, silently drops bots in Formspree */ -}}
+    <div class="form-honeypot" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+      <label for="rfq-gotcha-{{ .Ordinal }}">Leave this field empty</label>
+      <input type="text" id="rfq-gotcha-{{ .Ordinal }}" name="_gotcha" tabindex="-1" autocomplete="off">
+    </div>
+
     <div class="form-row">
       <div class="form-group">
         <label for="rfq-name-{{ .Ordinal }}">Name *</label>
@@ -27,18 +45,27 @@
       </div>
     </div>
     <div class="form-group">
-      <label for="rfq-material-{{ .Ordinal }}">Material</label>
-      <input type="text" id="rfq-material-{{ .Ordinal }}" name="material" placeholder="e.g. Aluminum ADC12">
+      <label for="rfq-product-{{ .Ordinal }}">Product Interest</label>
+      <select id="rfq-product-{{ .Ordinal }}" name="product_interest">
+        <option value="">— Select —</option>
+        <option>Waterproof Panel Mount Connectors</option>
+        <option>Industrial Connector Kits</option>
+        <option>Waterproof Circular Connectors</option>
+        <option>Panel Mount Connector Assembly</option>
+        <option>Custom Industrial Connector Solutions</option>
+        <option>IP67 / IP68 Connectors</option>
+      </select>
     </div>
     <div class="form-group">
-      <label for="rfq-quantity-{{ .Ordinal }}">Estimated Quantity</label>
+      <label for="rfq-quantity-{{ .Ordinal }}">Estimated Annual Quantity</label>
       <input type="number" id="rfq-quantity-{{ .Ordinal }}" name="quantity" placeholder="e.g. 10000">
     </div>
     <div class="form-group">
       <label for="rfq-message-{{ .Ordinal }}">Project Details *</label>
-      <textarea id="rfq-message-{{ .Ordinal }}" name="message" rows="5" required placeholder="Describe your project requirements, dimensions, tolerances, etc."></textarea>
+      <textarea id="rfq-message-{{ .Ordinal }}" name="message" rows="5" required placeholder="Describe your application, IP rating, pin count, current rating, panel cut-out, materials and tolerances."></textarea>
     </div>
     <button type="submit" class="btn btn-primary btn-submit">Submit Quote Request</button>
+    <p class="form-note">We respect your privacy. Your details are used only to respond to your request.</p>
   </form>
   {{- else -}}
   <div class="rfq-fallback">

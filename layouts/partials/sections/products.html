@@ -8,11 +8,12 @@
     <p class="section-description">From panel mount connectors to complete industrial kits — engineered for harsh-environment reliability.</p>
     <div class="products-grid">
       {{ range . }}
-      <a class="product-card" href="{{ .href }}">
-        {{ with .image }}<img src="{{ . }}" alt="{{ .name }} waterproof industrial connector" title="{{ .name }}" loading="lazy" decoding="async">{{ end }}
-        <h3>{{ .name }}</h3>
-        <p>{{ .summary }}</p>
-        {{ with .specs }}<ul class="product-specs">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      {{ $p := . }}
+      <a class="product-card" href="{{ $p.href }}">
+        {{ with $p.image }}<img src="{{ . }}" alt="{{ $p.name }} waterproof industrial connector" title="{{ $p.name }}" loading="lazy" decoding="async">{{ end }}
+        <h3>{{ $p.name }}</h3>
+        <p>{{ $p.summary }}</p>
+        {{ with $p.specs }}<ul class="product-specs">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
         <span class="product-cta">Learn more &rarr;</span>
       </a>
       {{ end }}

@@ -47,14 +47,14 @@
       {{- $transMap = merge $transMap (dict .Lang .RelPermalink) -}}
     {{- end -}}
     <div class="nav-lang" aria-label="Language">
-      {{- range .Site.Languages -}}
+      {{- range .Site.Home.AllTranslations -}}
         {{- $code := .Lang -}}
         {{- $home := cond (eq $code "en") "/" (printf "/%s/" $code) -}}
         {{- $href := index $transMap $code | default $home -}}
         {{- if eq $code $ctx.Language.Lang -}}
           <span class="lang-active" aria-current="true" lang="{{ $code }}">{{ $code | upper }}</span>
         {{- else -}}
-          <a class="lang-link" href="{{ $href }}" hreflang="{{ $code }}" lang="{{ $code }}" title="{{ .LanguageName }}">{{ $code | upper }}</a>
+          <a class="lang-link" href="{{ $href }}" hreflang="{{ $code }}" lang="{{ $code }}" title="{{ .Language.Label }}">{{ $code | upper }}</a>
         {{- end -}}
       {{- end -}}
     </div>

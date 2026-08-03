@@ -45,84 +45,75 @@
 # ==========================================================================
 # company.toml — Brand Identity (EDIT THIS TO BRAND YOUR SITE)
 # ==========================================================================
-# This is the SINGLE SOURCE OF TRUTH for brand identity.
-# It is merged into config/_default/params.toml by scripts/sync-branding.py
-# (run by scripts/init-site.sh locally and by the GitHub Actions workflow).
-# Hugo only auto-loads config/_default/params.toml, so the merge is required.
+# SINGLE SOURCE OF TRUTH for brand identity.
+# Merged into config/_default/params.toml by scripts/sync-branding.py.
 # Templates read these values as .Site.Params.company.*
 # ==========================================================================
 
 [company]
-  name = "Industrial Manufacturer"
-  tagline = "Precision Manufacturing & Engineering"
+  name = "Connector Industrial"
+  tagline = "Waterproof Industrial Connection Solutions"
 
   [company.branding]
     # Absolute or root-relative logo URL (PNG/SVG). Empty = text wordmark.
     logo = ""
     # 1-3 letter monogram shown in the header logo mark.
     # Empty = first 2 letters of company.name.
-    logo_mark = ""
+    logo_mark = "CI"
     # Small text under the wordmark. Empty = company.tagline.
     logo_subtitle = ""
 
 # ==========================================================================
 # contact.toml — Contact Details (EDIT THIS TO BRAND YOUR SITE)
 # ==========================================================================
-# SINGLE SOURCE OF TRUTH for contact details. Merged into
-# config/_default/params.toml by scripts/sync-branding.py.
+# SINGLE SOURCE OF TRUTH for contact details.
 # Templates read these values as .Site.Params.contact.*
 # ==========================================================================
 
 [contact]
-  email = "sales@example.com"
-  phone = ""
-  address = ""
+  email = "sales@connector.com"
+  phone = "+86-769-0000-0000"
+  address = "No. 1 Industrial Avenue, Dongguan, Guangdong, China"
 
-  # RFQ form endpoint (Formspree / HubSpot / etc. action URL).
-  # If LEFT EMPTY, the RFQ form is replaced by an email CTA (graceful fallback).
-  form_action = ""
+  # RFQ form endpoint (Formspree). Set your own form ID.
+  # Honeypot + success redirect are handled by the theme's rfq partial.
+  # Example: https://formspree.io/f/xxxxxxxx
+  form_action = "https://formspree.io/f/xdaqjegz"
 
 # ==========================================================================
 # seo.toml — Site-wide SEO Defaults (EDIT THIS TO BRAND YOUR SITE)
 # ==========================================================================
-# SINGLE SOURCE OF TRUTH for site-wide SEO defaults. Merged into
-# config/_default/params.toml by scripts/sync-branding.py.
+# SINGLE SOURCE OF TRUTH for site-wide SEO defaults.
 # Templates read these values as .Site.Params.seo.*
-# Per-page front matter `description` / `seo` overrides these.
-# IMPORTANT: keep `description` inside [params.seo] so it resolves as
-# .Site.Params.seo.description (the site-wide meta-description fallback).
 # ==========================================================================
 
 [seo]
-  description = "Industrial manufacturer providing precision casting, CNC machining and engineering components. Request a quote for custom manufactured parts."
-  keywords = ["precision casting", "CNC machining", "investment casting", "custom manufacturing", "engineering components"]
+  description = "Connector Industrial manufactures waterproof panel mount connectors, industrial connector kits and custom industrial connection solutions. IP67/IP68 rated, built for automation, robotics, EV charging, marine and renewable energy."
+  keywords = ["waterproof panel mount connectors", "industrial connector kits", "waterproof circular connectors", "IP67 connectors", "IP68 connectors", "panel mount connector assembly", "custom industrial connectors"]
 
 # ==========================================================================
 # schema.toml — Brand Identity for Structured Data (EDIT THIS TO BRAND)
 # ==========================================================================
-# SINGLE SOURCE OF TRUTH for brand identity in structured data. Merged into
-# config/_default/params.toml by scripts/sync-branding.py.
-# Consumed by the schema engine (Organization, ManufacturingBusiness,
-# WebSite, Geo) as .Site.Params.schema.*
-# Multi-language marketing text (name/description/keywords) stays in
-# data/schema/organization.toml; this file holds brand identity only.
+# SINGLE SOURCE OF TRUTH for brand identity in structured data.
+# Consumed by the schema engine as .Site.Params.schema.*
+# Multi-language marketing text stays in data/schema/organization.toml.
 # ==========================================================================
 
 [schema]
-  legalName = "Industrial Manufacturer"
-  url = "https://example.com/"
-  logo = ""   # Absolute or root-relative logo URL. Empty = no logo in schema.
-  images = ["/images/example-facility-1.webp", "/images/example-facility-2.webp"]
+  legalName = "Connector Industrial Co., Ltd."
+  url = "https://connector.github.io/"
+  logo = "/images/connector-industrial-logo.webp"
+  images = ["/images/connector-factory-assembly-line.webp", "/images/waterproof-connector-product-range.webp"]
 
-  addressLocality = ""
-  addressRegion = ""
+  addressLocality = "Dongguan"
+  addressRegion = "Guangdong"
   addressCountry = "CN"
-  contactEmail = "sales@example.com"
-  contactPhone = ""
+  contactEmail = "sales@connector.com"
+  contactPhone = "+86-769-0000-0000"
 
-  # Geographic coordinates of the primary facility (used for Geo schema).
-  latitude = 0.0
-  longitude = 0.0
+  # Geographic coordinates of the primary facility (Geo schema).
+  latitude = 23.0210
+  longitude = 113.7510
 
   # Social / external profiles -> Organization schema `sameAs`.
   [schema.sameAs]
@@ -131,6 +122,6 @@
     youtube = ""
 
   # Certifications surfaced in ManufacturingBusiness schema.
-  certifications = ["ISO 9001", "IATF 16949"]
+  certifications = ["ISO 9001", "IATF 16949", "RoHS", "IP67/IP68 Certified"]
 
 # <<< BRANDING SYNC END <<<

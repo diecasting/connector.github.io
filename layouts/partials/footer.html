@@ -3,7 +3,7 @@
    Link targets are language-aware via the language prefix. */ -}}
 {{- $lang := .Language.Lang -}}
 {{- $p := cond (eq $lang "en") "/" (printf "/%s/" $lang) -}}
-{{- $t := index .Site.Data.i18n.footer $lang | default (index .Site.Data.i18n.footer "en") -}}
+{{- $t := index hugo.Data.i18n.footer $lang | default (index hugo.Data.i18n.footer "en") -}}
 <footer class="site-footer">
   <div class="footer-container">
 

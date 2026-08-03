@@ -22,7 +22,9 @@ from collections import Counter
 
 def extract_jsonld(html_content):
     """Extract all JSON-LD blocks from HTML."""
-    pattern = r'<script\s+type=["\']application/ld\+json["\']>(.*?)</script>'
+    # Quote-agnostic: Hugo's minifier strips quotes from attributes,
+    # producing <script type=application/ld+json> (no quotes).
+    pattern = r'<script\s+type=["\']?application/ld\+json["\']?>(.*?)</script>'
     matches = re.findall(pattern, html_content, re.DOTALL)
     blocks = []
     for match in matches:

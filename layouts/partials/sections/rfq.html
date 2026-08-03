@@ -6,14 +6,17 @@
    If params.contact.form_action is empty, renders an email CTA instead. */ -}}
 {{- $formAction := .Site.Params.contact.form_action | default "" -}}
 {{- $successPath := .Site.Params.rfq.success_path | default "/thank-you/" -}}
-{{- if not .IsHome -}}{{- $successPath = printf "%s%s" .Site.BaseURL (strings.TrimPrefix "/" $successPath) -}}{{- end -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- /* Language-aware absolute success URL (en -> /thank-you/, de -> /de/thank-you/) */ -}}
+{{- $next := cond (eq $lang "en") $successPath (printf "/%s/%s" $lang (strings.TrimPrefix "/" $successPath)) -}}
+{{- $next = printf "%s%s" .Site.BaseURL (strings.TrimPrefix "/" $next) -}}
 <section class="section section-rfq" id="rfq">
   <div class="container">
     <h2 class="section-title">Request a Quote</h2>
     <p class="section-description">Fill out the form below and our engineering team will get back to you within one business day.</p>
     {{- if $formAction -}}
     <form class="rfq-form" method="POST" action="{{ $formAction }}" novalidate>
-      {{ with $successPath }}<input type="hidden" name="_next" value="{{ . }}">{{ end }}
+      {{ with $next }}<input type="hidden" name="_next" value="{{ . }}">{{ end }}
       <input type="hidden" name="_subject" value="New RFQ — Connector Industrial Website">
       <input type="hidden" name="_language" value="{{ .Site.Language.Lang }}">
       {{ with .Page.Permalink }}<input type="hidden" name="_source_page" value="{{ . }}">{{ end }}

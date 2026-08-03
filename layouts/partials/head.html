@@ -15,18 +15,19 @@
 {{ if in (slice "taxonomy" "term") .Kind }}<meta name="robots" content="noindex, follow">{{ end }}
 
 {{- /* hreflang: build a map of lang -> url for this page + all translations */ -}}
+{{- $baseURL := .Site.BaseURL -}}
 {{- $hrefMap := dict -}}
 {{- $hrefMap = merge $hrefMap (dict .Language.Lang .Permalink) -}}
 {{- range .Translations }}{{ $hrefMap = merge $hrefMap (dict .Lang .Permalink) }}{{ end -}}
-{{- range .Site.Languages -}}
+{{- range .Site.Home.AllTranslations -}}
   {{- $code := .Lang -}}
-  {{- $home := cond (eq $code "en") .Site.BaseURL (printf "%s%s/" .Site.BaseURL (strings.TrimSuffix "/" .Lang)) -}}
+  {{- $home := cond (eq $code "en") $baseURL (printf "%s%s/" $baseURL (strings.TrimSuffix "/" .Lang)) -}}
   {{- $u := index $hrefMap $code | default $home -}}
   <link rel="alternate" hreflang="{{ $code }}" href="{{ $u }}">
 {{- end -}}
-<link rel="alternate" hreflang="x-default" href="{{ .Site.BaseURL }}">
+<link rel="alternate" hreflang="x-default" href="{{ $baseURL }}">
 
-{{ with .Site.Language.Params.locale }}<meta property="og:locale" content="{{ . | replace "-" "_" }}">{{ end }}
+{{ with .Site.Language.Params.locale }}<meta property="og:locale" content="{{ replace . "-" "_" }}">{{ end }}
 
 <!-- Open Graph -->
 <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $seoTitle }}{{ end }}">
