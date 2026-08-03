@@ -8,7 +8,7 @@
 
 [params.schema]
   legalName = "Connector Industrial Co., Ltd."
-  url = "https://connector.github.io/"
+  url = "https://diecasting.github.io/connector.github.io/"
   logo = "/images/connector-industrial-logo.webp"
   images = ["/images/connector-factory-assembly-line.webp", "/images/waterproof-connector-product-range.webp"]
 

@@ -6,7 +6,7 @@
 # All branding lives in config/_default/params.toml (synced from branding/*.toml).
 # ==========================================================================
 
-baseURL = "https://connector.github.io/"
+baseURL = "https://diecasting.github.io/connector.github.io/"
 locale = "en-US"
 title = "Connector Industrial"
 defaultContentLanguage = "en"
