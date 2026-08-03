@@ -18,7 +18,7 @@
   "@id": "{{ printf "%s#manufacturing-business" .Site.BaseURL | safeJS }}",
   "name": "{{ .Site.Params.company.name | default $localized.name | safeJS }}",
   "legalName": "{{ $schema.legalName | default $org.identity.legal_name | safeJS }}",
-  "url": "{{ $schema.url | default $org.identity.url | safeJS }}",
+  "url": "{{ .Site.BaseURL | safeJS }}",
   "logo": "{{ $schema.logo | default $org.identity.logo | absURL | safeJS }}",
   {{- $imgs := $schema.images | default $org.identity.images -}}
   {{- with $imgs -}}

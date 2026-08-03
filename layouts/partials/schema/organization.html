@@ -21,7 +21,7 @@
   "@id": "{{ printf "%s#organization" .Site.BaseURL | safeJS }}",
   "name": "{{ $localized.name | default .Site.Params.company.name | safeJS }}",
   "legalName": "{{ $schema.legalName | default $org.identity.legal_name | default .Site.Params.company.name | safeJS }}",
-  "url": "{{ $schema.url | default $org.identity.url | safeJS }}",
+  "url": "{{ .Site.BaseURL | safeJS }}",
   "logo": "{{ $schema.logo | default $org.identity.logo | default .Site.Params.company.branding.logo | absURL | safeJS }}",
   {{- $imgs := $schema.images | default $org.identity.images -}}
   {{- with $imgs -}}
